@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F5C842">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VYAS Coaching Classes</title>
@@ -797,6 +799,14 @@ function sendToWhatsApp(){
   if(!n||!c||!p||!par||!pp||!s){alert('Please fill in all fields.');return;}
   const msg=`New Admission Request:%0AName: ${n}%0AClass: ${c}%0ABatch: ${b}%0ASubject: ${s}%0APhone: ${p}%0AParent: ${par}%0AParent Contact: ${pp}`;
   window.open('https://wa.me/32323232232?text='+msg,'_blank');
+}
+</script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("SW working"))
+      .catch(err => console.log("SW error", err));
+  });
 }
 </script>
 </body>
