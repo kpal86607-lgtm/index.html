@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VYAS Coaching Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#F5C842;--gold-dark:#C9960A;--gold-light:#FFF4B8;
+  --cyan:#00E5FF;--cyan-dark:#00ACC1;
+  --purple:#B06FFF;--purple-dark:#7C3AED;
+  --pink:#FF4F9A;--pink-dark:#C2185B;
+  --orange:#FF7043;--orange-dark:#E64A19;
+  --green:#00E676;--green-dark:#00897B;
+  --blue:#448AFF;--blue-dark:#1565C0;
+  --black:#080810;--dark:#0e0e1a;--dark2:#14142a;--dark3:#1c1c38;
+  --white:#F0F0FF;--muted:#8888aa;
+}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* ── PARTICLES CANVAS ── */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.45;}
+
+/* ── HEADER ── */
+header{
+  position:relative;z-index:2;padding:55px 20px 45px;text-align:center;overflow:hidden;
+  background:linear-gradient(135deg,#080810 0%,#12001f 40%,#001220 70%,#080810 100%);
+  border-bottom:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--purple),var(--cyan),var(--gold),var(--pink)) 1;
+}
+header::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(176,111,255,0.12) 0%,transparent 70%);
+}
+.logo-ring{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:90px;height:90px;border-radius:50%;margin-bottom:18px;
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:900;
+  background:linear-gradient(135deg,var(--purple-dark),var(--cyan-dark));
+  color:#fff;position:relative;z-index:1;
+  box-shadow:0 0 40px rgba(176,111,255,0.5),0 0 80px rgba(0,229,255,0.2);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+header h1{
+  font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,54px);font-weight:900;
+  background:linear-gradient(90deg,var(--purple),var(--cyan),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:3px;position:relative;z-index:1;
+}
+header .tagline{font-size:15px;color:#9999cc;margin-top:12px;font-weight:300;letter-spacing:1px;position:relative;z-index:1;}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;text-align:center;padding:60px 20px 50px;
+  background:linear-gradient(180deg,#0e0e1a 0%,#0a001a 50%,#001a10 100%);
+}
+.hero-subjects{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:30px;}
+.subj-pill{
+  display:flex;align-items:center;gap:8px;padding:10px 22px;border-radius:40px;
+  font-weight:600;font-size:14px;letter-spacing:1px;
+  border:1.5px solid;transition:0.3s;cursor:default;
+}
+.subj-pill:hover{transform:scale(1.06);}
+.subj-pill.phy{background:rgba(0,229,255,0.08);border-color:var(--cyan);color:var(--cyan);}
+.subj-pill.che{background:rgba(176,111,255,0.08);border-color:var(--purple);color:var(--purple);}
+.subj-pill.mat{background:rgba(245,200,66,0.08);border-color:var(--gold);color:var(--gold);}
+.subj-pill.bio{background:rgba(0,230,118,0.08);border-color:var(--green);color:var(--green);}
+.subj-pill svg{width:20px;height:20px;}
+.hero p{color:var(--muted);font-size:15px;letter-spacing:2px;}
+
+/* ── DIVIDER ── */
+.divider{
+  width:100px;height:3px;margin:18px auto;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);
+}
+
+/* ── FEATURES BAR ── */
+.features-bar{
+  position:relative;z-index:1;
+  background:linear-gradient(90deg,#0a001a,#001220,#0a001a);
+  border-top:1px solid #2a2a50;border-bottom:1px solid #2a2a50;
+  padding:30px 20px;
+}
+.features-grid{
+  max-width:1100px;margin:auto;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:20px;
+}
+.feat-card{
+  background:var(--dark2);border-radius:16px;padding:22px 20px;
+  width:180px;text-align:center;border:1px solid #2a2a55;
+  transition:0.3s;position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.feat-card.f1::before{background:linear-gradient(90deg,var(--cyan),var(--blue));}
+.feat-card.f2::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.feat-card.f3::before{background:linear-gradient(90deg,var(--gold),var(--orange));}
+.feat-card.f4::before{background:linear-gradient(90deg,var(--green),var(--cyan));}
+.feat-card.f5::before{background:linear-gradient(90deg,var(--pink),var(--purple));}
+.feat-card.f6::before{background:linear-gradient(90deg,var(--orange),var(--gold));}
+.feat-card:hover{transform:translateY(-6px);border-color:#4a4a88;}
+.feat-icon{font-size:32px;margin-bottom:10px;display:block;}
+.feat-card h4{font-size:13px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.feat-card p{font-size:11px;color:var(--muted);line-height:1.5;}
+
+/* ── SECTION TITLE ── */
+.section-title{text-align:center;padding:55px 20px 15px;position:relative;z-index:1;}
+.section-title h2{
+  font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,38px);letter-spacing:2px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-title p{color:var(--muted);margin-top:8px;font-size:14px;}
+
+/* ── BATCHES ── */
+.batches{
+  position:relative;z-index:1;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:32px;
+  padding:30px 20px 70px;
+  background:linear-gradient(180deg,#0e0e1a,#080810);
+}
+.batch-card{
+  background:var(--dark2);border-radius:22px;width:300px;
+  overflow:hidden;transition:0.4s ease;position:relative;
+  border:1.5px solid #2a2a50;
+}
+.batch-card.arjuna:hover{box-shadow:0 24px 60px rgba(68,138,255,0.25);border-color:var(--blue);}
+.batch-card.sankalp:hover{box-shadow:0 24px 60px rgba(0,230,118,0.22);border-color:var(--green);}
+.batch-card.victory:hover{box-shadow:0 24px 60px rgba(255,79,154,0.22);border-color:var(--pink);}
+.batch-card:hover{transform:translateY(-10px);}
+
+.batch-poster{width:100%;height:210px;display:block;background:#0a0a18;}
+.batch-body{padding:20px 22px 24px;}
+.batch-badge{
+  display:inline-block;font-size:10px;font-weight:700;
+  letter-spacing:2px;padding:3px 12px;border-radius:20px;
+  margin-bottom:10px;text-transform:uppercase;
+}
+.arjuna .batch-badge{background:rgba(68,138,255,0.15);border:1px solid rgba(68,138,255,0.5);color:var(--blue);}
+.sankalp .batch-badge{background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.5);color:var(--green);}
+.victory .batch-badge{background:rgba(255,79,154,0.15);border:1px solid rgba(255,79,154,0.5);color:var(--pink);}
+
+.batch-body h3{font-family:'Playfair Display',serif;font-size:22px;color:var(--white);margin-bottom:6px;}
+.batch-body p{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.65;}
+
+.enroll-btn{
+  border:none;padding:12px 20px;font-weight:700;font-family:'Poppins',sans-serif;
+  font-size:13px;cursor:pointer;width:100%;border-radius:10px;
+  color:#fff;letter-spacing:1px;transition:0.25s;
+}
+.arjuna .enroll-btn{background:linear-gradient(90deg,var(--blue-dark),var(--blue));}
+.sankalp .enroll-btn{background:linear-gradient(90deg,var(--green-dark),var(--green));color:#000;}
+.victory .enroll-btn{background:linear-gradient(90deg,var(--pink-dark),var(--pink));}
+.enroll-btn:hover{filter:brightness(1.15);transform:scale(1.02);}
+
+/* ── COUNTERS ── */
+.counters-section{
+  position:relative;z-index:1;
+  background:linear-gradient(90deg,#0a001a,#001220,#1a0010,#0a001a);
+  border-top:1px solid #2a2a55;border-bottom:1px solid #2a2a55;
+  padding:50px 20px;text-align:center;
+}
+.counters-grid{max-width:900px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:30px;}
+.counter-box{
+  background:var(--dark2);border-radius:18px;padding:30px 35px;
+  min-width:150px;border:1px solid #2a2a55;position:relative;overflow:hidden;
+  transition:0.3s;
+}
+.counter-box::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+}
+.counter-box:nth-child(1)::after{background:linear-gradient(90deg,var(--cyan),var(--blue));}
+.counter-box:nth-child(2)::after{background:linear-gradient(90deg,var(--gold),var(--orange));}
+.counter-box:nth-child(3)::after{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.counter-box:nth-child(4)::after{background:linear-gradient(90deg,var(--green),var(--cyan));}
+.counter-box:hover{transform:scale(1.05);}
+.counter-num{
+  font-family:'Playfair Display',serif;font-size:42px;font-weight:900;
+  display:block;margin-bottom:6px;
+}
+.counter-box:nth-child(1) .counter-num{color:var(--cyan);}
+.counter-box:nth-child(2) .counter-num{color:var(--gold);}
+.counter-box:nth-child(3) .counter-num{color:var(--purple);}
+.counter-box:nth-child(4) .counter-num{color:var(--green);}
+.counter-lbl{font-size:13px;color:var(--muted);letter-spacing:1px;}
+
+/* ── TEACHER ── */
+.teacher-section{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,#080810 0%,#0d0020 50%,#001510 100%);
+  padding:70px 20px;
+}
+.teacher-inner{max-width:950px;margin:auto;display:flex;flex-wrap:wrap;gap:55px;align-items:center;justify-content:center;}
+.portrait-ring{
+  width:250px;height:250px;border-radius:50%;overflow:hidden;
+  border:3px solid transparent;
+  background:linear-gradient(var(--dark2),var(--dark2)) padding-box,
+             linear-gradient(135deg,var(--purple),var(--cyan),var(--gold)) border-box;
+  box-shadow:0 0 60px rgba(176,111,255,0.25),0 0 120px rgba(0,229,255,0.1);
+}
+.portrait-ring svg{width:100%;height:100%;}
+.teacher-badge-row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.teacher-badge{
+  font-size:11px;font-weight:600;padding:5px 14px;border-radius:20px;
+  background:var(--dark3);border:1px solid #3a3a70;color:var(--purple);
+}
+.teacher-info .pre-label{font-size:12px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:8px;}
+.teacher-info h2{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,42px);
+  color:var(--white);margin-bottom:18px;line-height:1.2;
+}
+.teacher-info h2 span{
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.teacher-info p{color:#9999bb;font-size:14.5px;line-height:1.9;margin-bottom:22px;}
+.stats-row{display:flex;gap:16px;flex-wrap:wrap;}
+.stat-box{
+  background:var(--dark2);border:1px solid #2a2a55;border-radius:14px;
+  padding:16px 22px;text-align:center;min-width:90px;transition:0.3s;
+}
+.stat-box:hover{border-color:var(--purple);transform:scale(1.05);}
+.stat-box .num{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-box .lbl{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:1px;}
+
+/* ── FORM ── */
+.form-section{display:none;padding:65px 20px;background:linear-gradient(180deg,#080810,#0a001a);}
+.form-box{
+  max-width:530px;margin:auto;
+  background:var(--dark2);padding:38px;border-radius:22px;
+  border:1.5px solid #2a2a55;
+  box-shadow:0 0 60px rgba(176,111,255,0.1);
+}
+.form-box h2{
+  text-align:center;font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px;
+  background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.form-field{margin-bottom:14px;}
+.form-field input,.form-field select{
+  width:100%;padding:13px 16px;
+  background:#1a1a35;border:1px solid #3a3a65;border-radius:10px;
+  color:var(--white);font-family:'Poppins',sans-serif;font-size:14px;
+  outline:none;transition:border-color 0.25s;
+}
+.form-field input:focus,.form-field select:focus{border-color:var(--purple);}
+.form-field select option{background:#1a1a35;}
+.submit-btn{
+  background:linear-gradient(90deg,var(--purple-dark),var(--purple),var(--cyan-dark));
+  border:none;padding:14px 20px;font-weight:700;font-family:'Poppins',sans-serif;
+  font-size:14px;cursor:pointer;width:100%;border-radius:12px;
+  color:#fff;letter-spacing:1px;margin-top:8px;transition:0.25s;
+}
+.submit-btn:hover{filter:brightness(1.12);}
+
+/* ── CONTACT ── */
+.contact{
+  position:relative;z-index:1;text-align:center;padding:55px 20px;
+  background:linear-gradient(135deg,#0a001a,#001220);
+  border-top:1px solid #2a2a50;
+}
+.contact h3{
+  font-family:'Playfair Display',serif;font-size:24px;margin-bottom:8px;
+  background:linear-gradient(90deg,var(--gold),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.contact-items{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:20px;}
+.contact-item{
+  background:var(--dark2);border:1px solid #2a2a55;border-radius:12px;
+  padding:14px 22px;font-size:13px;color:#bbbbdd;min-width:210px;
+  transition:0.25s;
+}
+.contact-item:hover{border-color:var(--cyan);color:var(--white);}
+.contact-item span{color:var(--gold);margin-right:8px;}
+
+footer{
+  text-align:center;padding:22px;background:#040408;
+  color:#44445a;font-size:12px;border-top:1px solid #14143a;
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-ring">V</div>
+  <h1>VYAS COACHING CLASSES</h1>
+  <p class="tagline">जहाँ Concept बनता है Confidence, और मेहनत बनती है Rank.</p>
+</header>
+
+<!-- HERO SUBJECT PILLS -->
+<section class="hero">
+  <div class="hero-subjects">
+    <div class="subj-pill phy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+      Physics
+    </div>
+    <div class="subj-pill che">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6m-3 0v6l4 8H8l4-8V3"/><path d="M7 19h10"/></svg>
+      Chemistry
+    </div>
+    <div class="subj-pill mat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l4 4-4 4m8-8h8M4 20h16"/></svg>
+      Mathematics
+    </div>
+    <div class="subj-pill bio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v4m0 4h.01"/></svg>
+      Biology
+    </div>
+  </div>
+  <div class="divider"></div>
+  <p>CLASSES FOR 6TH TO 12TH &nbsp;•&nbsp; LUCKNOW</p>
+</section>
+
+<!-- FEATURES BAR -->
+<section class="features-bar">
+  <div class="features-grid">
+    <div class="feat-card f1">
+      <span class="feat-icon">📹</span>
+      <h4>Recorded Lectures</h4>
+      <p>Rewatch any class anytime on your device</p>
+    </div>
+    <div class="feat-card f2">
+      <span class="feat-icon">📝</span>
+      <h4>Weekly Tests</h4>
+      <p>Regular assessments to track progress</p>
+    </div>
+    <div class="feat-card f3">
+      <span class="feat-icon">📚</span>
+      <h4>Study Material</h4>
+      <p>Curated notes & printed handouts</p>
+    </div>
+    <div class="feat-card f4">
+      <span class="feat-icon">💬</span>
+      <h4>Doubt Sessions</h4>
+      <p>Dedicated doubt-clearing every week</p>
+    </div>
+    <div class="feat-card f5">
+      <span class="feat-icon">🏆</span>
+      <h4>Mock Exams</h4>
+      <p>Full Board & JEE/NEET pattern tests</p>
+    </div>
+    <div class="feat-card f6">
+      <span class="feat-icon">📊</span>
+      <h4>Progress Reports</h4>
+      <p>Monthly parent-teacher report cards</p>
+    </div>
+  </div>
+</section>
+
+<!-- BATCHES -->
+<div class="section-title">
+  <h2>Our Batches</h2>
+  <p>Choose the programme designed for your goal</p>
+</div>
+
+<section class="batches">
+
+  <!-- ARJUNA -->
+  <div class="batch-card arjuna">
+    <svg class="batch-poster" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="abg" cx="30%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#001a40"/>
+          <stop offset="100%" stop-color="#040810"/>
+        </radialGradient>
+      </defs>
+      <rect width="300" height="210" fill="url(#abg)"/>
+      <!-- blue glow -->
+      <ellipse cx="80" cy="60" rx="80" ry="50" fill="#448AFF" opacity="0.06"/>
+      <!-- desk surface -->
+      <rect x="10" y="148" width="280" height="9" rx="3" fill="#0a1a2a"/>
+      <rect x="18" y="157" width="8" height="45" fill="#0a1a2a"/>
+      <rect x="274" y="157" width="8" height="45" fill="#0a1a2a"/>
+      <!-- book stack -->
+      <rect x="22" y="118" width="55" height="9" rx="2" fill="#448AFF"/>
+      <rect x="26" y="109" width="50" height="9" rx="2" fill="#1565C0"/>
+      <rect x="29" y="100" width="44" height="9" rx="2" fill="#00E5FF"/>
+      <!-- open notebook -->
+      <rect x="98" y="100" width="100" height="48" rx="3" fill="#f5f0e8"/>
+      <line x1="148" y1="100" x2="148" y2="148" stroke="#ccc" stroke-width="1"/>
+      <line x1="106" y1="112" x2="146" y2="112" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="106" y1="120" x2="146" y2="120" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="106" y1="128" x2="146" y2="128" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="106" y1="136" x2="146" y2="136" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="152" y1="112" x2="192" y2="112" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="152" y1="120" x2="192" y2="120" stroke="#bbb" stroke-width="0.8"/>
+      <line x1="152" y1="128" x2="192" y2="128" stroke="#bbb" stroke-width="0.8"/>
+      <text x="107" y="111" font-family="serif" font-size="6" fill="#555">∫x²dx = x³/3</text>
+      <text x="107" y="119" font-family="serif" font-size="6" fill="#555">d/dx(sinx)=cosx</text>
+      <text x="152" y="111" font-family="serif" font-size="6" fill="#555">lim x→∞ 1/x=0</text>
+      <text x="152" y="119" font-family="serif" font-size="6" fill="#555">a²+b²=c²</text>
+      <!-- pencil -->
+      <rect x="205" y="88" width="5" height="55" rx="1" fill="#F5C842" transform="rotate(-18 207 115)"/>
+      <polygon points="203,141 208,141 205.5,151" fill="#e0a020" transform="rotate(-18 205 146)"/>
+      <!-- lamp -->
+      <rect x="238" y="68" width="4" height="80" rx="1" fill="#334"/>
+      <path d="M222,68 Q238,52 254,68 Z" fill="#223"/>
+      <path d="M224,68 Q238,55 252,68 Z" fill="#334"/>
+      <ellipse cx="238" cy="100" rx="28" ry="16" fill="#448AFF" opacity="0.07"/>
+      <!-- student silhouette (glasses + hair) -->
+      <circle cx="165" cy="82" r="17" fill="#c8955a"/>
+      <ellipse cx="165" cy="69" rx="17" ry="9" fill="#1a0a00"/>
+      <ellipse cx="165" cy="104" rx="23" ry="13" fill="#0d2a5a"/>
+      <rect x="154" y="81" width="9" height="7" rx="2" fill="none" stroke="#222" stroke-width="1.2"/>
+      <rect x="165" y="81" width="9" height="7" rx="2" fill="none" stroke="#222" stroke-width="1.2"/>
+      <line x1="163" y1="84" x2="165" y2="84" stroke="#222" stroke-width="1"/>
+      <!-- neon blue accent circles -->
+      <circle cx="270" cy="35" r="14" fill="none" stroke="#448AFF" stroke-width="1" opacity="0.4"/>
+      <circle cx="270" cy="35" r="8" fill="none" stroke="#448AFF" stroke-width="0.8" opacity="0.3"/>
+      <circle cx="270" cy="35" r="3" fill="#448AFF" opacity="0.5"/>
+      <!-- header bar -->
+      <rect x="0" y="0" width="300" height="32" fill="rgba(4,12,28,0.85)"/>
+      <rect x="0" y="0" width="300" height="3" fill="#448AFF"/>
+      <text x="150" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#448AFF" font-weight="700">ARJUNA BATCH</text>
+      <!-- footer -->
+      <rect x="0" y="178" width="300" height="32" fill="rgba(4,12,28,0.8)"/>
+      <text x="150" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#88aacc">Class 12 • Mathematics • JEE Ready</text>
+    </svg>
+    <div class="batch-body">
+      <div class="batch-badge">Class 12</div>
+      <h3>ARJUNA</h3>
+      <p>Advanced Mathematics for Class 12. Master calculus, algebra & problem solving for Board + JEE preparation with focused sessions.</p>
+      <button class="enroll-btn" onclick="openForm('ARJUNA - Class 12 Maths')">Enroll Now →</button>
+    </div>
+  </div>
+
+  <!-- SANKALP -->
+  <div class="batch-card sankalp">
+    <svg class="batch-poster" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="sbg" cx="70%" cy="40%" r="80%">
+          <stop offset="0%" stop-color="#001a0d"/>
+          <stop offset="100%" stop-color="#050b05"/>
+        </radialGradient>
+      </defs>
+      <rect width="300" height="210" fill="url(#sbg)"/>
+      <ellipse cx="220" cy="80" rx="80" ry="50" fill="#00E676" opacity="0.05"/>
+      <!-- lab bench -->
+      <rect x="10" y="152" width="280" height="8" rx="2" fill="#0a1a0a"/>
+      <!-- big conical flask -->
+      <path d="M68,88 L68,135 Q68,155 92,155 Q116,155 116,135 L116,88 Z" fill="#071a07" stroke="#00E676" stroke-width="1.4"/>
+      <path d="M68,88 L116,88" stroke="#00E676" stroke-width="1.4"/>
+      <rect x="79" y="79" width="22" height="12" rx="2" fill="#0a200a" stroke="#00E676" stroke-width="1"/>
+      <!-- liquid -->
+      <path d="M70,130 Q92,142 114,130 L114,155 Q114,155 92,155 Q70,155 70,155 Z" fill="#00E676" opacity="0.45"/>
+      <!-- bubbles -->
+      <circle cx="84" cy="124" r="3.5" fill="#00E676" opacity="0.4"/>
+      <circle cx="99" cy="118" r="2.5" fill="#00E676" opacity="0.35"/>
+      <circle cx="92" cy="110" r="2" fill="#00E676" opacity="0.3"/>
+      <!-- round-bottom flask -->
+      <ellipse cx="190" cy="143" rx="26" ry="14" fill="#070f1a" stroke="#B06FFF" stroke-width="1.4"/>
+      <path d="M172,103 Q172,90 190,90 Q208,90 208,103" fill="none" stroke="#B06FFF" stroke-width="1.4"/>
+      <rect x="183" y="86" width="14" height="18" fill="#070f1a" stroke="#B06FFF" stroke-width="1"/>
+      <path d="M164,132 Q190,150 216,132 Q210,157 190,157 Q170,157 164,132 Z" fill="#B06FFF" opacity="0.35"/>
+      <circle cx="178" cy="126" r="3" fill="#B06FFF" opacity="0.5"/>
+      <circle cx="196" cy="122" r="2" fill="#B06FFF" opacity="0.4"/>
+      <!-- thermometer -->
+      <rect x="140" y="80" width="5" height="60" rx="2" fill="#0a1a0a" stroke="#FF7043" stroke-width="1"/>
+      <rect x="141" y="110" width="3" height="30" rx="1" fill="#FF7043" opacity="0.8"/>
+      <circle cx="142" cy="142" r="5" fill="#FF7043" opacity="0.9"/>
+      <!-- DNA helix -->
+      <path d="M245,65 Q258,80 245,95 Q232,110 245,125 Q258,140 245,155" fill="none" stroke="#00E5FF" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.55"/>
+      <path d="M265,65 Q252,80 265,95 Q278,110 265,125 Q252,140 265,155" fill="none" stroke="#00E5FF" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.55"/>
+      <line x1="245" y1="72" x2="265" y2="72" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <line x1="248" y1="87" x2="262" y2="87" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <line x1="245" y1="102" x2="265" y2="102" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <line x1="248" y1="117" x2="262" y2="117" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <line x1="245" y1="132" x2="265" y2="132" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <line x1="248" y1="147" x2="262" y2="147" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+      <!-- student -->
+      <circle cx="152" cy="80" r="17" fill="#c8855a"/>
+      <path d="M135,68 Q152,54 169,68 L169,75 Q152,64 135,75 Z" fill="#1a0a00"/>
+      <rect x="148" y="70" width="8" height="30" rx="3" fill="#1a0a00"/>
+      <ellipse cx="152" cy="104" rx="23" ry="12" fill="#2a1a5a"/>
+      <rect x="0" y="0" width="300" height="32" fill="rgba(5,10,5,0.88)"/>
+      <rect x="0" y="0" width="300" height="3" fill="#00E676"/>
+      <text x="150" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#00E676" font-weight="700">SANKALP BATCH</text>
+      <rect x="0" y="178" width="300" height="32" fill="rgba(5,10,5,0.8)"/>
+      <text x="150" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#88cc99">Class 12 • Biology • NEET Prep</text>
+    </svg>
+    <div class="batch-body">
+      <div class="batch-badge">Class 12</div>
+      <h3>SANKALP</h3>
+      <p>Biology-focused batch with deep conceptual clarity in Botany, Zoology & lab practicals. Tailored for NEET aspirants aiming top ranks.</p>
+      <button class="enroll-btn" onclick="openForm('SANKALP - Class 12 Biology')">Enroll Now →</button>
+    </div>
+  </div>
+
+  <!-- VICTORY -->
+  <div class="batch-card victory">
+    <svg class="batch-poster" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="vbg" cx="50%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#1a0010"/>
+          <stop offset="100%" stop-color="#080508"/>
+        </radialGradient>
+      </defs>
+      <rect width="300" height="210" fill="url(#vbg)"/>
+      <ellipse cx="150" cy="60" rx="100" ry="55" fill="#FF4F9A" opacity="0.05"/>
+      <!-- blackboard -->
+      <rect x="28" y="42" width="175" height="115" rx="5" fill="#0a140a" stroke="#2a4a2a" stroke-width="1.5"/>
+      <!-- board content -->
+      <text x="115" y="70" text-anchor="middle" font-family="serif" font-size="10" fill="#c8e8c8" opacity="0.8">a²+ b² = c²</text>
+      <line x1="46" y1="80" x2="188" y2="80" stroke="#2a5a2a" stroke-width="0.6"/>
+      <text x="115" y="96" text-anchor="middle" font-family="serif" font-size="9" fill="#c8e8c8" opacity="0.8">F = m × a</text>
+      <line x1="46" y1="104" x2="188" y2="104" stroke="#2a5a2a" stroke-width="0.6"/>
+      <!-- atom on board -->
+      <circle cx="115" cy="130" r="7" fill="#0a140a" stroke="#F5C842" stroke-width="1.2"/>
+      <ellipse cx="115" cy="130" rx="21" ry="9" fill="none" stroke="#6a9a6a" stroke-width="1"/>
+      <ellipse cx="115" cy="130" rx="21" ry="9" fill="none" stroke="#6a9a6a" stroke-width="1" transform="rotate(60 115 130)"/>
+      <ellipse cx="115" cy="130" rx="21" ry="9" fill="none" stroke="#6a9a6a" stroke-width="1" transform="rotate(-60 115 130)"/>
+      <circle cx="136" cy="130" r="2.5" fill="#F5C842"/>
+      <circle cx="126" cy="120" r="2.5" fill="#F5C842"/>
+      <circle cx="104" cy="140" r="2.5" fill="#F5C842"/>
+      <!-- chalk -->
+      <rect x="55" y="152" width="22" height="5" rx="1" fill="#e8e8d8"/>
+      <rect x="84" y="152" width="32" height="5" rx="1" fill="#e8e8d8"/>
+      <!-- 2 students seated from behind -->
+      <circle cx="65" cy="172" r="13" fill="#c8855a"/>
+      <ellipse cx="65" cy="169" rx="14" ry="6" fill="#0a0a0a"/>
+      <ellipse cx="65" cy="187" rx="19" ry="11" fill="#2a4a8a"/>
+      <circle cx="205" cy="172" r="13" fill="#9a6a40"/>
+      <ellipse cx="205" cy="169" rx="13" ry="6" fill="#0a0808"/>
+      <ellipse cx="205" cy="187" rx="19" ry="11" fill="#4a2a6a"/>
+      <!-- trophy (pink-gold) -->
+      <path d="M230,55 L230,90 Q230,108 248,110 Q266,108 266,90 L266,55 Z" fill="#1a0008" stroke="#FF4F9A" stroke-width="1.5"/>
+      <rect x="238" y="110" width="20" height="7" rx="1" fill="#C2185B"/>
+      <rect x="234" y="117" width="28" height="5" rx="2" fill="#C2185B"/>
+      <text x="248" y="88" text-anchor="middle" font-size="20" fill="#F5C842">★</text>
+      <!-- sparkles -->
+      <text x="225" y="52" font-size="10" fill="#FF4F9A" opacity="0.7">✦</text>
+      <text x="268" y="48" font-size="8" fill="#FF4F9A" opacity="0.5">✦</text>
+      <text x="272" y="118" font-size="7" fill="#F5C842" opacity="0.6">✦</text>
+      <rect x="0" y="0" width="300" height="32" fill="rgba(14,3,10,0.88)"/>
+      <rect x="0" y="0" width="300" height="3" fill="#FF4F9A"/>
+      <text x="150" y="22" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#FF4F9A" font-weight="700">VICTORY BATCH</text>
+      <rect x="0" y="178" width="300" height="32" fill="rgba(14,3,10,0.82)"/>
+      <text x="150" y="198" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#cc88aa">Class 10 • Science + Maths • Board Prep</text>
+    </svg>
+    <div class="batch-body">
+      <div class="batch-badge">Class 10</div>
+      <h3>VICTORY</h3>
+      <p>Comprehensive Science & Mathematics for Class 10 Board exams. Build strong concepts and crack practicals with full confidence.</p>
+      <button class="enroll-btn" onclick="openForm('VICTORY - Class 10')">Enroll Now →</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- COUNTERS -->
+<section class="counters-section">
+  <div class="section-title" style="padding-top:0;padding-bottom:35px;">
+    <h2>Our Numbers Speak</h2>
+  </div>
+  <div class="counters-grid">
+    <div class="counter-box">
+      <span class="counter-num" data-target="500">0</span>
+      <span class="counter-lbl">Students Taught</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" data-target="9">0</span>
+      <span class="counter-lbl">Years Experience</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" data-target="3">0</span>
+      <span class="counter-lbl">Batches Running</span>
+    </div>
+    <div class="counter-box">
+      <span class="counter-num" data-target="98">0</span>
+      <span class="counter-lbl">% Pass Rate</span>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHER -->
+<section class="teacher-section">
+  <div class="section-title" style="padding-top:0;padding-bottom:40px;">
+    <h2>Meet Your Mentor</h2>
+    <p>The mind behind VYAS Coaching Classes</p>
+  </div>
+  <div class="teacher-inner">
+    <div class="teacher-portrait">
+      <div class="portrait-ring">
+        <svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="tpbg" cx="50%" cy="60%" r="65%">
+              <stop offset="0%" stop-color="#1a0020"/>
+              <stop offset="100%" stop-color="#050508"/>
+            </radialGradient>
+          </defs>
+          <rect width="250" height="250" fill="url(#tpbg)"/>
+          <!-- subtle hex grid background -->
+          <line x1="0" y1="50" x2="250" y2="50" stroke="#1a1a35" stroke-width="0.5"/>
+          <line x1="0" y1="80" x2="250" y2="80" stroke="#1a1a35" stroke-width="0.5"/>
+          <!-- name banner -->
+          <rect x="30" y="8" width="190" height="26" rx="5" fill="rgba(176,111,255,0.12)" stroke="rgba(176,111,255,0.3)" stroke-width="0.8"/>
+          <text x="125" y="25" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#B06FFF" font-weight="700">KRISHNA PAL SIR</text>
+          <!-- BODY suit (navy-purple) -->
+          <rect x="60" y="182" width="130" height="75" rx="10" fill="#1a1040"/>
+          <ellipse cx="125" cy="242" rx="72" ry="40" fill="#1a1040"/>
+          <!-- shirt -->
+          <rect x="108" y="182" width="34" height="55" rx="3" fill="#f0ead6"/>
+          <!-- tie (purple-gold gradient) -->
+          <polygon points="125,185 117,193 125,250 133,193" fill="#7C3AED"/>
+          <polygon points="125,185 119,189 125,195 131,189" fill="#B06FFF"/>
+          <!-- lapels -->
+          <polygon points="108,182 60,182 62,228 108,200" fill="#120d30"/>
+          <polygon points="142,182 190,182 188,228 142,200" fill="#120d30"/>
+          <!-- collar white triangle -->
+          <polygon points="113,182 125,195 137,182" fill="#e8e0d0"/>
+          <!-- buttons -->
+          <circle cx="125" cy="210" r="3" fill="#0d0825"/>
+          <circle cx="125" cy="222" r="3" fill="#0d0825"/>
+          <!-- NECK -->
+          <rect x="113" y="164" width="24" height="24" rx="6" fill="#b87a4a"/>
+          <!-- HEAD -->
+          <ellipse cx="125" cy="146" rx="44" ry="50" fill="#b87a4a"/>
+          <!-- EARS -->
+          <ellipse cx="81" cy="148" rx="7" ry="11" fill="#a86a3a"/>
+          <ellipse cx="82" cy="148" rx="4" ry="7.5" fill="#b87a4a"/>
+          <ellipse cx="169" cy="148" rx="7" ry="11" fill="#a86a3a"/>
+          <ellipse cx="168" cy="148" rx="4" ry="7.5" fill="#b87a4a"/>
+          <!-- HAIR dark -->
+          <ellipse cx="125" cy="104" rx="44" ry="26" fill="#160a00"/>
+          <rect x="81" y="102" width="88" height="25" fill="#160a00"/>
+          <!-- grey temples -->
+          <ellipse cx="83" cy="126" rx="11" ry="15" fill="#2e2e2e"/>
+          <ellipse cx="167" cy="126" rx="11" ry="15" fill="#2e2e2e"/>
+          <!-- forehead skin -->
+          <ellipse cx="125" cy="112" rx="38" ry="15" fill="#b87a4a"/>
+          <!-- EYEBROWS -->
+          <path d="M98,122 Q111,117 122,120" stroke="#160a00" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M128,120 Q139,117 152,122" stroke="#160a00" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <!-- GLASSES frames (gold-tinted) -->
+          <rect x="96" y="128" width="26" height="19" rx="5" fill="none" stroke="#C9960A" stroke-width="2.2"/>
+          <rect x="128" y="128" width="26" height="19" rx="5" fill="none" stroke="#C9960A" stroke-width="2.2"/>
+          <line x1="122" y1="137" x2="128" y2="137" stroke="#C9960A" stroke-width="2.2"/>
+          <line x1="81" y1="135" x2="96" y2="135" stroke="#C9960A" stroke-width="1.8"/>
+          <line x1="154" y1="135" x2="169" y2="135" stroke="#C9960A" stroke-width="1.8"/>
+          <!-- EYES -->
+          <ellipse cx="109" cy="137" rx="8" ry="6.5" fill="#f5f0e8"/>
+          <ellipse cx="141" cy="137" rx="8" ry="6.5" fill="#f5f0e8"/>
+          <circle cx="111" cy="138" r="4.5" fill="#2a1408"/>
+          <circle cx="143" cy="138" r="4.5" fill="#2a1408"/>
+          <circle cx="112" cy="137" r="2" fill="#0a0a0a"/>
+          <circle cx="144" cy="137" r="2" fill="#0a0a0a"/>
+          <circle cx="113.5" cy="135.5" r="1.2" fill="white" opacity="0.85"/>
+          <circle cx="145.5" cy="135.5" r="1.2" fill="white" opacity="0.85"/>
+          <!-- NOSE -->
+          <ellipse cx="125" cy="150" rx="5" ry="4.5" fill="#a86a3a"/>
+          <circle cx="120" cy="152" r="3.5" fill="#9e5e2a"/>
+          <circle cx="130" cy="152" r="3.5" fill="#9e5e2a"/>
+          <!-- MOUSTACHE -->
+          <path d="M110,158 Q125,164 140,158" stroke="#160a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- SMILE -->
+          <path d="M112,162 Q125,170 138,162" stroke="#8a4a20" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Chalk arm -->
+          <rect x="168" y="186" width="11" height="52" rx="4" fill="#a8683a" transform="rotate(-22 173 212)"/>
+          <rect x="185" y="202" width="6" height="18" rx="1" fill="#e8e8d8" transform="rotate(-22 188 211)"/>
+          <!-- gold star accent -->
+          <text x="208" y="55" font-size="20" fill="#F5C842" opacity="0.45">★</text>
+          <text x="28" y="48" font-size="13" fill="#B06FFF" opacity="0.3">✦</text>
+        </svg>
+      </div>
+      <div class="teacher-badge-row">
+        <span class="teacher-badge">M.Sc. Science</span>
+        <span class="teacher-badge">9 Yrs Experience</span>
+        <span class="teacher-badge">PCM Expert</span>
+      </div>
+    </div>
+    <div class="teacher-info">
+      <div class="pre-label">Your Educator &amp; Guide</div>
+      <h2>Krishna <span>Pal Sir</span></h2>
+      <p>With over <strong style="color:var(--gold)">9 years of dedicated teaching experience</strong>, Krishna Pal Sir is the guiding force behind VYAS Coaching Classes. Holding a prestigious <strong style="color:var(--purple)">Master of Science (M.Sc.) degree</strong>, he brings both academic depth and practical pedagogy to every class.</p>
+      <p>Renowned for breaking down complex Physics, Chemistry, and Mathematics into clear, memorable ideas, he has guided hundreds of Lucknow students to top ranks in Board exams and competitive exams like JEE &amp; NEET.</p>
+      <p style="color:var(--gold);font-style:italic;font-size:14px;">"जब concept clear होता है, तो exam में डर नहीं होता।"</p>
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">9+</div><div class="lbl">Years Teaching</div></div>
+        <div class="stat-box"><div class="num">500+</div><div class="lbl">Students</div></div>
+        <div class="stat-box"><div class="num">M.Sc.</div><div class="lbl">Degree</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="formSection">
+  <div class="form-box">
+    <h2>Enrollment Form</h2>
+    <div class="divider"></div>
+    <div class="form-field"><input type="text" id="name" placeholder="Student Name" required></div>
+    <div class="form-field"><input type="text" id="class" placeholder="Class" required></div>
+    <div class="form-field"><input type="text" id="batch" placeholder="Batch" readonly style="cursor:default;opacity:0.6;"></div>
+    <div class="form-field"><input type="tel" id="phone" placeholder="Phone Number" required></div>
+    <div class="form-field"><input type="text" id="parent" placeholder="Parent Name" required></div>
+    <div class="form-field"><input type="tel" id="parentPhone" placeholder="Parent Contact" required></div>
+    <div class="form-field">
+      <select id="subject" required>
+        <option value="">Select Subject</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>Mathematics</option>
+        <option>Biology</option>
+      </select>
+    </div>
+    <button class="submit-btn" onclick="sendToWhatsApp()">Submit &amp; Send on WhatsApp ✓</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <h3>Contact Us</h3>
+  <div class="divider"></div>
+  <div class="contact-items">
+    <div class="contact-item"><span>📞</span>111111111</div>
+    <div class="contact-item"><span>💬</span>32323232232</div>
+    <div class="contact-item"><span>📍</span>Near Mini Stadium, Lucknow</div>
+    <div class="contact-item"><span>📧</span>kpal86607@gmail.com</div>
+  </div>
+</section>
+
+<footer>&copy; 2025 VYAS Coaching Classes, Lucknow. All rights reserved.</footer>
+
+<script>
+// ── PARTICLES ──
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth,H=canvas.height=window.innerHeight;
+const COLORS=['#B06FFF','#00E5FF','#F5C842','#FF4F9A','#00E676','#448AFF','#FF7043'];
+const pts=Array.from({length:80},()=>({
+  x:Math.random()*W,y:Math.random()*H,
+  vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,
+  r:Math.random()*2+1,
+  c:COLORS[Math.floor(Math.random()*COLORS.length)],
+  o:Math.random()*0.5+0.2
+}));
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>W)p.vx*=-1;
+    if(p.y<0||p.y>H)p.vy*=-1;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.c;ctx.globalAlpha=p.o;ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;});
+
+// ── COUNTERS ──
+function animCount(el,target,suffix){
+  let cur=0;const step=Math.ceil(target/60);
+  const iv=setInterval(()=>{
+    cur=Math.min(cur+step,target);
+    el.textContent=cur+(suffix||'');
+    if(cur>=target)clearInterval(iv);
+  },30);
+}
+const counters=document.querySelectorAll('.counter-num');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const t=parseInt(el.dataset.target);
+      const sfx=el.closest('.counter-box').querySelector('.counter-lbl').textContent.includes('%')?'%':'+';
+      animCount(el,t,sfx);
+      obs.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>obs.observe(c));
+
+// ── FORM ──
+function openForm(batchName){
+  const fs=document.getElementById('formSection');
+  fs.style.display='block';
+  document.getElementById('batch').value=batchName;
+  setTimeout(()=>fs.scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function sendToWhatsApp(){
+  const n=document.getElementById('name').value;
+  const c=document.getElementById('class').value;
+  const b=document.getElementById('batch').value;
+  const p=document.getElementById('phone').value;
+  const par=document.getElementById('parent').value;
+  const pp=document.getElementById('parentPhone').value;
+  const s=document.getElementById('subject').value;
+  if(!n||!c||!p||!par||!pp||!s){alert('Please fill in all fields.');return;}
+  const msg=`New Admission Request:%0AName: ${n}%0AClass: ${c}%0ABatch: ${b}%0ASubject: ${s}%0APhone: ${p}%0AParent: ${par}%0AParent Contact: ${pp}`;
+  window.open('https://wa.me/32323232232?text='+msg,'_blank');
+}
+</script>
+</body>
+</html>
